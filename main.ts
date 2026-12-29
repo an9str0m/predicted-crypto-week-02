@@ -192,7 +192,9 @@ function latestFillTimeMs(doc: any): number {
 }
 
 function formatPrice(price: number): string {
-  return price.toFixed(2);
+  // BTC-USD on predicted.gg is priced in steps of 0.1 (venue order_refused
+  // "price_increment" otherwise), so round to the nearest 0.1.
+  return (Math.round(price * 10) / 10).toFixed(1);
 }
 
 function formatQty(qty: number): string {
